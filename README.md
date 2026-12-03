@@ -65,6 +65,8 @@
 
 按目标宿主的技能安装方式放置所需的整个技能目录，或在通用聊天助手中手动提供技能正文。法律规范核验须提供具体论断、法域和适用时点。学术文献核验须提供已有引注及待核字段。[法律来源核验](./skills/legal-source-check/SKILL.md) · [文献真实性核验](./skills/literature-authenticity/SKILL.md)
 
+在 Codex 项目中，可以把整个技能目录复制到仓库根目录的 `.agents/skills/` 下，例如 `.agents/skills/legal-source-check/SKILL.md`。在会话中输入 `$legal-source-check` 或 `$literature-authenticity` 显式调用。实测进度见[兼容性及验收](#兼容性及验收)。[Codex 技能发现路径](https://developers.openai.com/codex/skills)
+
 > 请用 legal-source-check 核验中国大陆《中华人民共和国民法典》第一千二百六十条是否规定自 2021 年 1 月 1 日起施行。适用时点为 2021-01-01，请给出权威原文位置和核验状态。
 
 > 请用 literature-authenticity 核对 DOI `10.1093/jla/law010` 对应的题名、作者、卷期与页码，并分别记录在线发布日期和卷期年份。
