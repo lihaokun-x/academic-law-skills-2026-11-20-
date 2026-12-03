@@ -1,17 +1,27 @@
-[README.md](https://github.com/user-attachments/files/35121654/README.md)
 # Academic Law Skills｜法学学术研究技能库
 
-> 面向法学学习、论文写作与法律研究的 AI Skills 精选整合项目。坚持**来源可追溯、结论可核验、版本可复现、能力可测试**。
+面向法学学习、论文写作与法律研究。把一条主张写清楚，找到能核对的原文，并记录结论适用到哪里。
 
-**项目状态**：已提供两个核验原型，目标平台验收待完成  
-**创建日期**：2026-11-20  
-**仓库**：[lihaokun-x/academic-law-skills-2026-11-20-](https://github.com/lihaokun-x/academic-law-skills-2026-11-20-)
+## 10 分钟上手
 
-> [!IMPORTANT]
-> 仓库提供法律来源核验、文献真实性核验、配套用例及研究证据卡。各宿主的加载、调用和兼容性状态见[兼容性及验收](#兼容性及验收)。
+**从一道真实案例题开始。** AI 搜索给出侵权网盘链接时，法院如何判断平台的责任？读最高法公开的案例摘要和相关法条，写下事实、依据和待查证据，再对照示范答案。[打开案例练习](./examples/ai-search-copyright.md)
+
+- 手头有一条规范或引注时，核对原文、法域和适用时点。[法律来源核验](./skills/legal-source-check/SKILL.md)
+- 手头有一篇论文或 DOI 时，核对书目、版本和引文位置。[文献真实性核验](./skills/literature-authenticity/SKILL.md)
+- 想把自己的研究留下来时，复制一张证据卡，用 Markdown 或 Obsidian 填写。[证据卡](./obsidian/starter-note.md)
+
+两项核验 Skill 目前为原型。各平台的加载和调用进度见[兼容性及验收](#兼容性及验收)。
+
+<details>
+<summary>项目记录</summary>
+
+创建于 2026-11-20。项目坚持来源可追溯、结论可核验、版本可复现、能力可测试。[初始 README 附件](https://github.com/user-attachments/files/35121654/README.md)
+
+</details>
 
 ## 目录
 
+- [10 分钟上手](#10-分钟上手)
 - [项目目标](#项目目标)
 - [设计原则](#设计原则)
 - [快速试用](#快速试用)
@@ -181,6 +191,8 @@
 academic-law-skills-2026-11-20-/
 ├── README.md
 ├── LICENSE
+├── examples/
+│   └── ai-search-copyright.md
 ├── skills/
 │   ├── legal-source-check/SKILL.md
 │   └── literature-authenticity/SKILL.md
@@ -227,7 +239,7 @@ known_limitations: []
 
 | 环境 | 当前判断 |
 | --- | --- |
-| GitHub Markdown | 可阅读 README |
+| GitHub Markdown | 可直接阅读案例练习、参考答案和证据卡 |
 | 通用 AI 聊天助手 | 可手动复制研究提示词或技能正文，输出须自行验证 |
 | Obsidian | 提供独立 Markdown 证据卡和 YAML 属性，客户端导入实测待完成 |
 | Codex / OpenAI 相关工作环境 | 尚未完成实际 Skill 加载测试 |
@@ -247,6 +259,7 @@ known_limitations: []
 - [ ] 实现批量引注核验与案例分析等基础技能 `skills/`
 - [ ] 补齐其余技能的人工验收用例并加入自动化回归检查 `tests/`
 - [x] 加入法律与学术证据核验工作流及 Obsidian 证据卡
+- [x] 加入可直接阅读和练习的公开案例
 - [ ] 扩展论文综合研究工作流
 - [ ] 完成各目标平台的安装和兼容性实测
 - [ ] 发布第一个已验证版本及 `CHANGELOG.md`
@@ -259,7 +272,7 @@ known_limitations: []
 - 使用者对最终论文、引用和研究结论承担复核责任。
 - 不绕过付费数据库、技术访问限制或著作权授权。
 - 不擅自上传客户信息、个人敏感信息、保密材料或未公开论文。
-- 欢迎使用 GitHub Issue 提报问题、建议或可验证的研究需求。
+- 欢迎使用 GitHub Issue 提报问题、建议或可验证的研究需求。若发现来源或结论有误，请附上原文链接、对应段落和你查到的差异。
 - 提交第三方模块时应保留必要的作者、来源和许可证信息，并说明功能、测试和兼容性影响。
 
 ### License
