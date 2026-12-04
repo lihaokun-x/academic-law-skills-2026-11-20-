@@ -65,7 +65,7 @@
 
 按目标宿主的技能安装方式放置所需的整个技能目录，或在通用聊天助手中手动提供技能正文。法律规范核验须提供具体论断、法域和适用时点。学术文献核验须提供已有引注及待核字段。[法律来源核验](./skills/legal-source-check/SKILL.md) · [文献真实性核验](./skills/literature-authenticity/SKILL.md)
 
-在 Codex 项目中，可以把整个技能目录复制到仓库根目录的 `.agents/skills/` 下，例如 `.agents/skills/legal-source-check/SKILL.md`。在会话中输入 `$legal-source-check` 或 `$literature-authenticity` 显式调用。实测进度见[兼容性及验收](#兼容性及验收)。[Codex 技能发现路径](https://developers.openai.com/codex/skills)
+在 Codex 项目中，可以把整个技能目录复制到仓库根目录的 `.agents/skills/` 下，例如 `.agents/skills/legal-source-check/SKILL.md`。在会话中输入 `$legal-source-check` 或 `$literature-authenticity` 显式调用。按[验收步骤](./tests/README.md)复查文件、技能发现和首次调用。[Codex 技能发现路径](https://developers.openai.com/codex/skills)
 
 > 请用 legal-source-check 核验中国大陆《中华人民共和国民法典》第一千二百六十条是否规定自 2021 年 1 月 1 日起施行。适用时点为 2021-01-01，请给出权威原文位置和核验状态。
 
@@ -199,6 +199,8 @@ academic-law-skills-2026-11-20-/
 │   ├── legal-source-check/SKILL.md
 │   └── literature-authenticity/SKILL.md
 ├── tests/
+│   ├── README.md
+│   ├── check_skills.py
 │   ├── legal-source-check.md
 │   └── literature-authenticity.md
 ├── workflows/
@@ -244,7 +246,7 @@ known_limitations: []
 | GitHub Markdown | 可直接阅读案例练习、参考答案和证据卡 |
 | 通用 AI 聊天助手 | 可手动复制研究提示词或技能正文，输出须自行验证 |
 | Obsidian | 提供独立 Markdown 证据卡和 YAML 属性，客户端导入实测待完成 |
-| Codex / OpenAI 相关工作环境 | 尚未完成实际 Skill 加载测试 |
+| Codex CLI | 已核对技能文件格式；发现和调用实测待完成。[验收步骤及记录](./tests/README.md) |
 | Claude / Claude Code | 尚未完成实际 Skill 加载测试 |
 | 其他 Agent 和 IDE | 未测试 |
 
