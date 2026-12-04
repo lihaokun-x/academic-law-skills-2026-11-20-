@@ -203,6 +203,7 @@ academic-law-skills-2026-11-20-/
 │   ├── check_codex_discovery.py
 │   ├── check_skills.py
 │   ├── legal-source-check.md
+│   ├── test_check_skills.py
 │   └── literature-authenticity.md
 ├── workflows/
 │   └── evidence-review.md

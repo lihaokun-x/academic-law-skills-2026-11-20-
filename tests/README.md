@@ -1,10 +1,11 @@
 # 技能验收
 
-从仓库根目录运行以下命令。Python 检查会核对两项技能文件是否齐全、YAML 是否可解析、名称是否与目录一致，以及描述和正文是否存在。
+从仓库根目录运行以下命令。Python 检查会核对两项技能文件是否齐全、YAML 字段是否清楚且唯一、名称是否与目录一致，以及描述和正文是否存在。
 
 ```sh
 python3 -m pip install PyYAML==6.0.3
 python3 tests/check_skills.py
+python3 -m unittest discover -s tests -p 'test_*.py'
 ```
 
 GitHub Actions 也会在临时仓库的 `.agents/skills/` 里安装技能，用固定版本的 Codex CLI 查询发现结果，检查名称、路径和启用状态。发现检查仅需要 Git、Python 3.11 或以上以及 Codex CLI，无需登录。

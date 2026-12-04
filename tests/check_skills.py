@@ -9,6 +9,20 @@ REQUIRED_SKILLS = {"legal-source-check", "literature-authenticity"}
 NAME_PATTERN = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 
+class SkillMetadataLoader(yaml.SafeLoader):
+    def construct_mapping(self, node, deep=False):
+        self.flatten_mapping(node)
+        keys = set()
+        for key_node, _ in node.value:
+            key = self.construct_object(key_node, deep=deep)
+            if not isinstance(key, str):
+                raise ValueError("YAML mapping keys must be strings")
+            if key in keys:
+                raise ValueError(f"duplicate YAML key {key!r}")
+            keys.add(key)
+        return super().construct_mapping(node, deep=deep)
+
+
 def check_skill(path):
     lines = path.read_text(encoding="utf-8").splitlines()
     if not lines or lines[0] != "---":
@@ -18,7 +32,7 @@ def check_skill(path):
     except ValueError:
         raise ValueError("missing closing YAML delimiter") from None
 
-    metadata = yaml.safe_load("\n".join(lines[1:end]))
+    metadata = yaml.load("\n".join(lines[1:end]), Loader=SkillMetadataLoader)
     if not isinstance(metadata, dict):
         raise ValueError("front matter must be a YAML mapping")
     name = metadata.get("name")
