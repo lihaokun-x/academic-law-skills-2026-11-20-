@@ -6,6 +6,8 @@
 
 **从一道真实案例题开始。** AI 搜索给出侵权网盘链接时，法院如何判断平台的责任？读最高法公开的案例摘要和相关法条，写下事实、依据和待查证据，再对照示范答案。[打开案例练习](./examples/ai-search-copyright.md)
 
+**练习判断新旧法。** 比较施行前的债权出资与未届期股权转让，找出决定适用规则的事实。[公司法时间效力练习](./examples/company-law-effective-date.md)
+
 - 手头有一条规范或引注时，核对原文、法域和适用时点。[法律来源核验](./skills/legal-source-check/SKILL.md)
 - 手头有一篇论文或 DOI 时，核对书目、版本和引文位置。[文献真实性核验](./skills/literature-authenticity/SKILL.md)
 - 想把自己的研究留下来时，复制一张证据卡，用 Markdown 或 Obsidian 填写。[证据卡](./obsidian/starter-note.md)
@@ -194,7 +196,8 @@ academic-law-skills-2026-11-20-/
 ├── README.md
 ├── LICENSE
 ├── examples/
-│   └── ai-search-copyright.md
+│   ├── ai-search-copyright.md
+│   └── company-law-effective-date.md
 ├── skills/
 │   ├── legal-source-check/SKILL.md
 │   └── literature-authenticity/SKILL.md
