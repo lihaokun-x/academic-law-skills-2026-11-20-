@@ -7,6 +7,13 @@ python3 -m pip install PyYAML==6.0.3
 python3 tests/check_skills.py
 ```
 
+GitHub Actions 也会在临时仓库的 `.agents/skills/` 里安装技能，用固定版本的 Codex CLI 查询发现结果，检查名称、路径和启用状态。发现检查仅需要 Git、Python 3.11 或以上以及 Codex CLI，无需登录。
+
+```sh
+codex --version
+python3 tests/check_codex_discovery.py
+```
+
 ## 在 Codex CLI 中发现并调用
 
 1. 记录 `codex --version` 和 `git rev-parse HEAD`。按 [Codex 技能安装说明](https://developers.openai.com/codex/skills)将两项技能各自的整个目录放入项目根目录的 `.agents/skills/`。若该目录已有同名技能，先核对其版本。
