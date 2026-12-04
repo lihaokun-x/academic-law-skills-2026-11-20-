@@ -40,3 +40,5 @@ jobs:
         run: |
           "$CODEX_DISCOVERY_BINARY" --version
           python3 tests/check_codex_discovery.py "$CODEX_DISCOVERY_BINARY"
+      - name: Verify explicitly selected skill instructions
+        run: python3 tests/check_codex_invocation.py "$CODEX_DISCOVERY_BINARY"

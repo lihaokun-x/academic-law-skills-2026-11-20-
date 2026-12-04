@@ -15,6 +15,12 @@ codex --version
 python3 tests/check_codex_discovery.py
 ```
 
+显式调用检查用 Codex CLI 发送一个真实请求，并用本机模拟端点接收。它比较请求中的技能名称、路径和完整正文，也会用一条未选择技能的请求做对照。这个检查无需登录或 API 密钥。
+
+```sh
+python3 tests/check_codex_invocation.py
+```
+
 ## 在 Codex CLI 中发现并调用
 
 1. 记录 `codex --version` 和 `git rev-parse HEAD`。按 [Codex 技能安装说明](https://developers.openai.com/codex/skills)将两项技能各自的整个目录放入项目根目录的 `.agents/skills/`。若该目录已有同名技能，先核对其版本。
@@ -46,4 +52,4 @@ python3 tests/check_codex_discovery.py
 | 2026-12-04 | Codex CLI `0.172.0-alpha.2`，Codex Cloud | 启动时无法写入状态目录。 |
 | 2026-12-04 | Codex CLI `0.174.0`，GitHub Actions Linux | App Server 报告两项技能均从项目的 `.agents/skills/` 发现并启用。[运行记录](https://github.com/lihaokun-x/academic-law-skills-2026-11-20-/actions/runs/47249173227/job/144760147529) |
 
-显式调用、模型输出和工具请求仍需按用例表验收。
+真实模型的回答和工具调用仍需按用例表验收。

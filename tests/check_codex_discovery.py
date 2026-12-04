@@ -1,4 +1,5 @@
 import asyncio
+from contextlib import contextmanager
 import json
 from pathlib import Path
 import shutil
@@ -8,6 +9,21 @@ import tempfile
 
 
 SKILLS = Path(__file__).resolve().parents[1] / "skills"
+
+
+@contextmanager
+def installed_skill_project():
+    if not SKILLS.is_dir():
+        raise SystemExit("skills/ directory not found")
+    with tempfile.TemporaryDirectory(prefix="codex-skill-check-") as tmp:
+        project = Path(tmp).resolve()
+        installed = project / ".agents" / "skills"
+        shutil.copytree(SKILLS, installed)
+        subprocess.run(["git", "init", "--quiet", "--template=", str(project)], check=True)
+        files = sorted(installed.glob("*/SKILL.md"))
+        if not files:
+            raise SystemExit("No skill files installed")
+        yield project, files
 
 
 async def send(process, message):
@@ -54,17 +70,8 @@ def main():
     codex = shutil.which(sys.argv[1] if len(sys.argv) > 1 else "codex")
     if not codex:
         raise SystemExit("Codex CLI executable not found")
-    if not SKILLS.is_dir():
-        raise SystemExit("skills/ directory not found")
-
-    with tempfile.TemporaryDirectory(prefix="codex-skill-discovery-") as tmp:
-        project = Path(tmp).resolve()
+    with installed_skill_project() as (project, files):
         installed = project / ".agents" / "skills"
-        shutil.copytree(SKILLS, installed)
-        subprocess.run(["git", "init", "--quiet", "--template=", str(project)], check=True)
-        files = sorted(installed.glob("*/SKILL.md"))
-        if not files:
-            raise SystemExit("No skill files installed for discovery")
         entries = asyncio.run(discover(codex, project))
         try:
             entry = next(item for item in entries if Path(item["cwd"]) == project)
