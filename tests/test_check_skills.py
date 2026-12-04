@@ -1,8 +1,11 @@
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
-from check_skills import check_skill
+from check_skills import check_skill, main
 
 
 class SkillMetadataTest(unittest.TestCase):
@@ -26,6 +29,26 @@ class SkillMetadataTest(unittest.TestCase):
                 self.write_skill(f"{key}: {value}\n{base}")
                 with self.assertRaisesRegex(ValueError, f"duplicate YAML key '{key}'"):
                     check_skill(self.file)
+
+
+class SkillCollectionTest(unittest.TestCase):
+    def test_missing_citation_audit_fails_validation(self):
+        with TemporaryDirectory() as workspace:
+            skills = Path(workspace) / "skills"
+            for name in ("legal-source-check", "literature-authenticity"):
+                file = skills / name / "SKILL.md"
+                file.parent.mkdir(parents=True)
+                file.write_text(
+                    f"---\nname: {name}\ndescription: A concrete task\n---\n\nInstructions.\n",
+                    encoding="utf-8",
+                )
+            output = StringIO()
+            with patch("check_skills.SKILLS", skills), redirect_stdout(output):
+                self.assertEqual(main(), 1)
+            self.assertEqual(
+                output.getvalue(),
+                "skills/citation-audit/SKILL.md: required file missing\n",
+            )
 
 
 if __name__ == "__main__":
