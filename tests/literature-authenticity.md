@@ -14,4 +14,6 @@
 
 ## 公开书目走查
 
-2026-12-03 对照 LA-01 至 LA-03 的书目基准。Oxford Academic 卷期目录确认两位作者、DOI 及 2017 年春季第 9 卷第 1 期的 125–151 页。出版方文章页面的搜索快照显示在线发布日期为 2016-11-08。LA-02 的合成输入由此可识别出题名及作者冲突。2026-12-04 复核了卷期目录。技能发现的结果见[验收记录](README.md#当前记录)，独立会话的输出和工具调用待验收。[Journal of Legal Analysis 卷期目录](https://academic.oup.com/jla/issue/9/1) · [Oxford Academic 文章页面](https://academic.oup.com/jla/article/9/1/125/2528263)
+2026-12-03 对照 LA-01 至 LA-03 的书目基准。2026-12-04 复查 Oxford Academic 卷期目录，确认两位作者、DOI 及 2017 年春季第 9 卷第 1 期的 125–151 页。LA-02 的合成输入由此可识别出题名及作者冲突。文章页的搜索摘录显示 2016-11-08 为在线发布日期，本次实际读取的卷期目录提供的是 2017 年卷期年份。[Journal of Legal Analysis 卷期目录](https://academic.oup.com/jla/issue/9/1) · [Oxford Academic 文章页面](https://academic.oup.com/jla/article/9/1/125/2528263)
+
+DOI 错配变式的独立试做还通过 DOI 解析读到出版方提供的简明记录，核对了 2016-11-08 的在线发布日期。将可读的简明记录与卷期目录一起保存，便于完整文章页访问受限时复查书目。[DOI 入口](https://doi.org/10.1093/jla/law010) · [验收记录](README.md#当前记录)
