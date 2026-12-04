@@ -200,6 +200,7 @@ academic-law-skills-2026-11-20-/
 │   └── literature-authenticity/SKILL.md
 ├── tests/
 │   ├── README.md
+│   ├── check_codex_discovery.py
 │   ├── check_skills.py
 │   ├── legal-source-check.md
 │   └── literature-authenticity.md
@@ -246,7 +247,7 @@ known_limitations: []
 | GitHub Markdown | 可直接阅读案例练习、参考答案和证据卡 |
 | 通用 AI 聊天助手 | 可手动复制研究提示词或技能正文，输出须自行验证 |
 | Obsidian | 提供独立 Markdown 证据卡和 YAML 属性，客户端导入实测待完成 |
-| Codex CLI | 已核对技能文件格式；发现和调用实测待完成。[验收步骤及记录](./tests/README.md) |
+| Codex CLI | GitHub Actions 已用 `0.174.0` 验证两项技能可发现。模型调用和输出待验收。[验收步骤及记录](./tests/README.md) |
 | Claude / Claude Code | 尚未完成实际 Skill 加载测试 |
 | 其他 Agent 和 IDE | 未测试 |
 
