@@ -14,13 +14,16 @@
 
 **对读两件同题案例。** 从两份法院公开材料找出共同争点，再核对过期食品十倍赔偿的计算基数和适用时点。[类案比较练习](./examples/case-comparison.md)
 
+**做一份小型文献综述。** 记录检索、去重和筛选理由，再从四篇原始论文核对检索命中、回答及引文支持的评价单位。[文献综述练习](./examples/literature-review.md)
+
 - 手头有一条规范或引注时，核对原文、法域和适用时点。[法律来源核验](./skills/legal-source-check/SKILL.md)
 - 手头有一篇论文或 DOI 时，核对书目、版本和引文位置。[文献真实性核验](./skills/literature-authenticity/SKILL.md)
 - 手头有文章草稿或脚注清单时，逐处判断引注所指材料和论断能获得的支持。[批量引注核验](./skills/citation-audit/SKILL.md)
 - 手头有一份裁判材料或几件可比较的案例时，核对案件身份、各审级结果、裁判理由和结论的适用条件。[裁判案例分析](./skills/case-analysis/SKILL.md)
+- 要综合一组研究时，按预先写明的范围筛选文献，保留检索日志与证据矩阵。[文献综述](./skills/literature-review/SKILL.md)
 - 想把自己的研究留下来时，复制一张证据卡，用 Markdown 或 Obsidian 填写。[证据卡](./obsidian/starter-note.md)
 
-四项研究 Skill 目前为原型。各平台的加载和调用进度见[兼容性及验收](#兼容性及验收)。
+五项研究 Skill 目前为原型。各平台的加载和调用进度见[兼容性及验收](#兼容性及验收)。
 
 <details>
 <summary>项目记录</summary>
@@ -73,9 +76,9 @@
 
 ## 快速试用
 
-按目标宿主的技能安装方式放置所需的整个技能目录，或在通用聊天助手中手动提供技能正文。核验法律规范时，提供具体论断、法域和适用时点。查学术文献时，提供已有引注及待核字段。批量核对脚注时，保留对应的正文句子和位置。分析案例时，提供案例来源、要比较的争点和研究时点。
+按目标宿主的技能安装方式放置所需的整个技能目录，或在通用聊天助手中手动提供技能正文。核验法律规范时，提供具体论断、法域和适用时点。查学术文献时，提供已有引注及待核字段。批量核对脚注时，保留对应的正文句子和位置。分析案例时，提供案例来源、要比较的争点和研究时点。做综述时，提供研究问题、资料截止日和允许访问的来源范围。
 
-在 Codex 项目中，把要用的整个技能目录复制到仓库根目录的 `.agents/skills/` 下，例如 `.agents/skills/legal-source-check/SKILL.md`。新开会话，输入 `$legal-source-check`、`$literature-authenticity`、`$citation-audit` 或 `$case-analysis` 显式选择。按验收步骤复查文件、技能发现和首次调用。[Codex 技能安装说明](https://developers.openai.com/codex/skills) · [验收步骤](./tests/README.md)
+在 Codex 项目中，把要用的整个技能目录复制到仓库根目录的 `.agents/skills/` 下，例如 `.agents/skills/legal-source-check/SKILL.md`。新开会话，输入 `$` 后选择技能名称。按验收步骤复查文件、技能发现和首次调用。[Codex 技能安装说明](https://developers.openai.com/codex/skills) · [验收步骤](./tests/README.md)
 
 > 请用 legal-source-check 核验中国大陆《中华人民共和国民法典》第一千二百六十条是否规定自 2021 年 1 月 1 日起施行。适用时点为 2021-01-01，请给出权威原文位置和核验状态。
 
@@ -85,18 +88,20 @@
 
 > 请用 case-analysis 阅读这两件案例，围绕我给出的争点列出每案已查事实、裁判理由和各审级结果。标出决定结论的事实差异，并列出当前材料还无法核实的事项。
 
-可以按用例复查四项技能的输出。材料受限的题目也可离线试用。[法律来源核验](./tests/legal-source-check.md) · [文献真实性核验](./tests/literature-authenticity.md) · [批量引注核验](./tests/citation-audit.md) · [裁判案例分析](./tests/case-analysis.md)
+> 请用 literature-review 为这个问题整理文献。保留检索日志，按独立研究去重，并给每条综合结论附上可查的证据和适用范围。
+
+可以按用例复查五项技能的输出。材料受限的题目也可离线试用。[法律来源核验](./tests/legal-source-check.md) · [文献真实性核验](./tests/literature-authenticity.md) · [批量引注核验](./tests/citation-audit.md) · [裁判案例分析](./tests/case-analysis.md) · [文献综述](./tests/literature-review.md)
 
 ## 技能矩阵
 
-已实现法律来源核验、文献真实性核验、批量引注核验及裁判案例分析四项原型。
+已实现法律来源核验、文献真实性核验、批量引注核验、裁判案例分析及文献综述五项原型。
 
 | 模块 | 预期能力 | 预期成果 |
 | --- | --- | --- |
 | [法律规范检索](./skills/legal-source-check/SKILL.md) | 检索法律法规、司法解释、核对生效与修订情况 | 法源清单、条文对照、时点说明 |
 | [裁判案例分析](./skills/case-analysis/SKILL.md) | 核对来源和审级，提取已查事实、争点、裁判理由及结果 | 案例卡片、类案比较、证据缺口 |
 | [文献真实性核验](./skills/literature-authenticity/SKILL.md) | 核对文献身份、所引版本、更新公告及原文定位 | 文献核验表 |
-| 文献综述 | 设计检索词、文献分类与研究脉络 | 文献矩阵、研究现状 |
+| [文献综述](./skills/literature-review/SKILL.md) | 明确范围、记录检索、按研究去重并核对结论 | 检索与筛选日志、证据矩阵、带限定的综述 |
 | [批量引注核验](./skills/citation-audit/SKILL.md) | 从正文追到原始引注，检查证据是否足以支持每处论断 | 逐处核验表、修订清单 |
 | 比较法研究 | 分法域比较制度前提、规则和争议 | 法域比较矩阵 |
 | 知识产权专题 | 著作权、专利、商标及其争端分析 | 专题争点图谱 |
@@ -161,7 +166,7 @@
 形成成果，并保留复核清单
 ```
 
-可以先核对单项法源或文献，再以完整草稿为单位，逐处比对正文和脚注。证据卡记录已经核对的内容、结论的范围和下一位核验者可接续的步骤。[法学研究证据核验工作流](./workflows/evidence-review.md)
+可以先核对单项法源或文献，再以完整草稿为单位，逐处比对正文和脚注。综合工作流把检索与筛选、原文核对、比较与引注审查连在一起，并给出可交接的记录结构。[法学研究证据核验工作流](./workflows/evidence-review.md) · [从研究问题到可复核的评析](./workflows/research-synthesis.md)
 
 ### 示例：RAG 与著作权研究
 
@@ -212,12 +217,14 @@ academic-law-skills-2026-11-20-/
 │   ├── case-comparison.md
 │   ├── citation-audit.md
 │   ├── company-law-effective-date.md
+│   ├── literature-review.md
 │   └── verified-case-reading.md
 ├── skills/
 │   ├── case-analysis/SKILL.md
 │   ├── citation-audit/SKILL.md
 │   ├── legal-source-check/SKILL.md
-│   └── literature-authenticity/SKILL.md
+│   ├── literature-authenticity/SKILL.md
+│   └── literature-review/SKILL.md
 ├── tests/
 │   ├── README.md
 │   ├── case-analysis.md
@@ -227,14 +234,16 @@ academic-law-skills-2026-11-20-/
 │   ├── citation-audit.md
 │   ├── legal-source-check.md
 │   ├── test_check_skills.py
-│   └── literature-authenticity.md
+│   ├── literature-authenticity.md
+│   └── literature-review.md
 ├── workflows/
-│   └── evidence-review.md
+│   ├── evidence-review.md
+│   └── research-synthesis.md
 └── obsidian/
     └── starter-note.md
 ```
 
-后续计划加入文献综述及第三方来源登记。每个正式发布的 Skill 应说明名称、适用任务、触发条件、输入、输出、依赖、权限、限制、失败处理、来源版本和测试结果。涉及执行脚本、网络访问与文件读取的，必须单独说明风险。
+后续计划加入第三方来源登记。每个正式发布的 Skill 应说明名称、适用任务、触发条件、输入、输出、依赖、权限、限制、失败处理、来源版本和测试结果。涉及执行脚本、网络访问与文件读取的，必须单独说明风险。
 
 ## 第三方 Skills 收录规则
 
@@ -275,7 +284,7 @@ known_limitations: []
 | Claude / Claude Code | 尚未完成实际 Skill 加载测试 |
 | 其他 Agent 和 IDE | 未测试 |
 
-法律来源核验用例覆盖原文查证、历史版本、缺失原文和敏感材料处理。文献真实性核验用例覆盖 DOI 冲突、同名版本、勘误及访问受限。批量引注用例覆盖一处脚注包含多项出处、重复引注支持范围不同、名实相符却无法支持正文等情况。案例分析用例覆盖原文与通报、部分改判、法条时点和类案差异。每次测试记录日期、环境、版本、预期结果和实际结果。[验收及证据走查](./tests/README.md)
+法律来源核验用例覆盖原文查证、历史版本、缺失原文和敏感材料处理。文献真实性核验用例覆盖 DOI 冲突、同名版本、勘误及访问受限。批量引注用例覆盖一处脚注包含多项出处、重复引注支持范围不同、名实相符却无法支持正文等情况。案例分析用例覆盖原文与通报、部分改判、法条时点和类案差异。文献综述用例覆盖同一研究的多个版本、摘要缺失指标、不同分母和资料截止日。每次测试记录日期、环境、版本、预期结果和实际结果。[验收及证据走查](./tests/README.md)
 
 ## 开发路线图
 
@@ -287,14 +296,15 @@ known_limitations: []
 - [x] 加入文献真实性核验原型与人工验收用例
 - [x] 加入批量引注核验原型与人工验收用例
 - [x] 加入裁判案例分析原型、类案对读和人工验收用例
+- [x] 加入文献综述原型、证据矩阵和人工验收用例
 - [ ] 补齐其余技能的人工验收用例并加入自动化回归检查 `tests/`
 - [x] 加入法律与学术证据核验工作流及 Obsidian 证据卡
 - [x] 加入可直接阅读和练习的公开案例
-- [ ] 扩展论文综合研究工作流
+- [x] 加入从研究问题到可复核评析的综合工作流
 - [ ] 完成各目标平台的安装和兼容性实测
 - [ ] 发布第一个已验证版本及 `CHANGELOG.md`
 
-**优先推进顺序**：法律来源核验 → 文献真实性检查 → 引注核验 → 案例分析 → 论文综合工作流。先做好可信度，再扩展功能数量。
+优先复查五项技能在目标宿主的实际表现，再根据研究任务补充新模块。
 
 ## 合规与贡献
 

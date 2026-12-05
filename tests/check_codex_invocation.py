@@ -9,6 +9,9 @@ from threading import Thread
 from check_codex_discovery import installed_skill_project
 
 
+SKILL_BLOCK_START = "<skill>\n<name>"
+
+
 class ResponsesFixture(BaseHTTPRequestHandler):
     def do_POST(self):
         if self.path != "/v1/responses":
@@ -73,6 +76,18 @@ def request_texts(codex, project, fixture, prompt):
     ]
 
 
+def selected_skill_matches(texts, file):
+    blocks = [text for text in texts if SKILL_BLOCK_START in text]
+    if len(blocks) != 1 or blocks[0].count(SKILL_BLOCK_START) != 1:
+        return False
+    name = file.parent.name
+    body = file.read_text(encoding="utf-8").split("\n---\n", 1)[1].strip()
+    return all(
+        marker in blocks[0]
+        for marker in (f"<name>{name}</name>", f"<path>{file}</path>", body)
+    )
+
+
 def main():
     codex = shutil.which(sys.argv[1] if len(sys.argv) > 1 else "codex")
     if not codex:
@@ -85,18 +100,12 @@ def main():
             try:
                 prompt = "This is a synthetic test of the model request."
                 control = request_texts(codex, project, fixture, prompt)
-                if any("<skill>\n<name>" in text for text in control):
+                if any(SKILL_BLOCK_START in text for text in control):
                     raise SystemExit("The control request unexpectedly included a skill body")
                 for file in files:
                     name = file.parent.name
-                    body = file.read_text(encoding="utf-8").split("\n---\n", 1)[1].strip()
                     texts = request_texts(codex, project, fixture, f"${name} {prompt}")
-                    blocks = [text for text in texts if "<skill>\n<name>" in text]
-                    if len(blocks) != 1 or not all(
-                        marker in blocks[0] for marker in (
-                            f"<name>{name}</name>", f"<path>{file}</path>", body,
-                        )
-                    ):
+                    if not selected_skill_matches(texts, file):
                         raise SystemExit(f"Missing or incorrect selected skill body: {name}")
                     print(f"Codex included the selected skill body: {name}")
                 print("The control request included no selected skill body.")

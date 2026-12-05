@@ -5,6 +5,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
+from check_codex_invocation import selected_skill_matches
 from check_skills import check_skill, main
 
 
@@ -38,6 +39,7 @@ class SkillCollectionTest(unittest.TestCase):
             "citation-audit",
             "legal-source-check",
             "literature-authenticity",
+            "literature-review",
         }
         for missing in sorted(expected_skills):
             with self.subTest(missing=missing), TemporaryDirectory() as workspace:
@@ -56,6 +58,23 @@ class SkillCollectionTest(unittest.TestCase):
                     output.getvalue(),
                     f"skills/{missing}/SKILL.md: required file missing\n",
                 )
+
+
+class SkillInvocationTest(unittest.TestCase):
+    def test_selected_skill_must_be_the_only_skill_block(self):
+        with TemporaryDirectory() as workspace:
+            file = Path(workspace) / "example-skill" / "SKILL.md"
+            file.parent.mkdir()
+            file.write_text("---\nname: example-skill\n---\n\nInstructions.\n", encoding="utf-8")
+            selected = (
+                f"<skill>\n<name>example-skill</name>\n<path>{file}</path>\n"
+                "Instructions.\n</skill>"
+            )
+            unexpected = "<skill>\n<name>extra-skill</name>\n</skill>"
+
+            self.assertTrue(selected_skill_matches([selected, "Test prompt"], file))
+            self.assertFalse(selected_skill_matches([selected + "\n" + unexpected], file))
+            self.assertFalse(selected_skill_matches([selected, unexpected], file))
 
 
 if __name__ == "__main__":

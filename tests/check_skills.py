@@ -10,6 +10,7 @@ REQUIRED_SKILLS = {
     "citation-audit",
     "legal-source-check",
     "literature-authenticity",
+    "literature-review",
 }
 NAME_PATTERN = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
