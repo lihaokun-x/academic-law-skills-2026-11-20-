@@ -1,0 +1,44 @@
+name: Skill checks
+
+on: [pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  check-skills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - name: Check skill files
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install PyYAML==6.0.3
+          .venv/bin/python tests/check_skills.py
+          .venv/bin/python -m unittest discover -s tests -p 'test_*.py'
+  codex-discovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - name: Download and verify Codex CLI 0.174.0
+        run: |
+          download_dir="$(mktemp -d)"
+          archive="$download_dir/codex.tar.gz"
+          curl --fail --silent --show-error --location --retry 2 \
+            --output "$archive" \
+            https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-x86_64-unknown-linux-musl.tar.gz
+          printf '%s  %s\n' 'f724403204e9c42ce4d4f7d4a3de15b1d7aadb267cd0dd86e1f8d6e6da54aca1' "$archive" | sha256sum --check
+          tar -xzf "$archive" -C "$download_dir"
+          printf 'CODEX_DISCOVERY_BINARY=%s\n' "$download_dir/codex-x86_64-unknown-linux-musl" >> "$GITHUB_ENV"
+      - name: Discover repository skills
+        run: |
+          "$CODEX_DISCOVERY_BINARY" --version
+          python3 tests/check_codex_discovery.py "$CODEX_DISCOVERY_BINARY"
+      - name: Verify explicitly selected skill instructions
+        run: python3 tests/check_codex_invocation.py "$CODEX_DISCOVERY_BINARY"
