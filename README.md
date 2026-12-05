@@ -16,14 +16,17 @@
 
 **做一份小型文献综述。** 记录检索、去重和筛选理由，再从四篇原始论文核对检索命中、回答及引文支持的评价单位。[文献综述练习](./examples/literature-review.md)
 
+**给一批公开案例编码。** 找出重复刊载的张某案，分别计算网页、案例条目和去重后的案件数，再核对每宗案件的惩罚性赔偿请求。[案例样本编码练习](./examples/case-coding.md)
+
 - 手头有一条规范或引注时，核对原文、法域和适用时点。[法律来源核验](./skills/legal-source-check/SKILL.md)
 - 手头有一篇论文或 DOI 时，核对书目、版本和引文位置。[文献真实性核验](./skills/literature-authenticity/SKILL.md)
 - 手头有文章草稿或脚注清单时，逐处判断引注所指材料和论断能获得的支持。[批量引注核验](./skills/citation-audit/SKILL.md)
 - 手头有一份裁判材料或几件可比较的案例时，核对案件身份、各审级结果、裁判理由和结论的适用条件。[裁判案例分析](./skills/case-analysis/SKILL.md)
 - 要综合一组研究时，按预先写明的范围筛选文献，保留检索日志与证据矩阵。[文献综述](./skills/literature-review/SKILL.md)
+- 要统计裁判结果时，先确定分析单位，保存材料、审级和纠纷的关联，再检查取值证据与分母。[案例样本编码](./skills/case-coding/SKILL.md)
 - 想把自己的研究留下来时，复制一张证据卡，用 Markdown 或 Obsidian 填写。[证据卡](./obsidian/starter-note.md)
 
-五项研究 Skill 目前为原型。各平台的加载和调用进度见[兼容性及验收](#兼容性及验收)。
+六项研究 Skill 目前为原型。各平台的加载和调用进度见[兼容性及验收](#兼容性及验收)。
 
 <details>
 <summary>项目记录</summary>
@@ -76,7 +79,7 @@
 
 ## 快速试用
 
-按目标宿主的技能安装方式放置所需的整个技能目录，或在通用聊天助手中手动提供技能正文。核验法律规范时，提供具体论断、法域和适用时点。查学术文献时，提供已有引注及待核字段。批量核对脚注时，保留对应的正文句子和位置。分析案例时，提供案例来源、要比较的争点和研究时点。做综述时，提供研究问题、资料截止日和允许访问的来源范围。
+按目标宿主的技能安装方式放置所需的整个技能目录，或在通用聊天助手中手动提供技能正文。核验法律规范时，提供具体论断、法域和适用时点。查学术文献时，提供已有引注及待核字段。批量核对脚注时，保留对应的正文句子和位置。分析案例时，提供案例来源、要比较的争点和研究时点。做综述时，提供研究问题、资料截止日和允许访问的来源范围。给案例编码时，还要提供拟统计的单位、裁判阶段和待取值字段。
 
 在 Codex 项目中，把要用的整个技能目录复制到仓库根目录的 `.agents/skills/` 下，例如 `.agents/skills/legal-source-check/SKILL.md`。新开会话，输入 `$` 后选择技能名称。按验收步骤复查文件、技能发现和首次调用。[Codex 技能安装说明](https://developers.openai.com/codex/skills) · [验收步骤](./tests/README.md)
 
@@ -90,11 +93,13 @@
 
 > 请用 literature-review 为这个问题整理文献。保留检索日志，按独立研究去重，并给每条综合结论附上可查的证据和适用范围。
 
-可以按用例复查五项技能的输出。材料受限的题目也可离线试用。[法律来源核验](./tests/legal-source-check.md) · [文献真实性核验](./tests/literature-authenticity.md) · [批量引注核验](./tests/citation-audit.md) · [裁判案例分析](./tests/case-analysis.md) · [文献综述](./tests/literature-review.md)
+> 请用 case-coding 整理给定的退款纠纷材料。以一宗纠纷为单位，记录材料与各审级裁判的关系，统计终局裁判支持任何金额退款的比例。保留证据定位、待查结果和各分母。
+
+可以按用例复查六项技能的输出。材料受限的题目也可离线试用。[法律来源核验](./tests/legal-source-check.md) · [文献真实性核验](./tests/literature-authenticity.md) · [批量引注核验](./tests/citation-audit.md) · [裁判案例分析](./tests/case-analysis.md) · [文献综述](./tests/literature-review.md) · [案例样本编码](./tests/case-coding.md)
 
 ## 技能矩阵
 
-已实现法律来源核验、文献真实性核验、批量引注核验、裁判案例分析及文献综述五项原型。
+下表列出六项可试用的技能和计划中的研究模块。
 
 | 模块 | 预期能力 | 预期成果 |
 | --- | --- | --- |
@@ -103,10 +108,11 @@
 | [文献真实性核验](./skills/literature-authenticity/SKILL.md) | 核对文献身份、所引版本、更新公告及原文定位 | 文献核验表 |
 | [文献综述](./skills/literature-review/SKILL.md) | 明确范围、记录检索、按研究去重并核对结论 | 检索与筛选日志、证据矩阵、带限定的综述 |
 | [批量引注核验](./skills/citation-audit/SKILL.md) | 从正文追到原始引注，检查证据是否足以支持每处论断 | 逐处核验表、修订清单 |
+| [案例样本编码](./skills/case-coding/SKILL.md) | 定义分析单位，关联材料和审级，逐字段取值并复核 | 筛选日志、材料关系表、编码表及带分母的统计 |
 | 比较法研究 | 分法域比较制度前提、规则和争议 | 法域比较矩阵 |
 | 知识产权专题 | 著作权、专利、商标及其争端分析 | 专题争点图谱 |
 | AI 与 RAG 法律 | 研究知识库建设、检索与生成环节中的法律问题 | 责任分析框架 |
-| 实证法学 | 问卷、案例编码、数据清理与样本偏差识别 | 数据字典、编码手册 |
+| 其他实证法学方法 | 问卷设计、数据清理与样本偏差识别 | 调查方案、数据字典 |
 | 论文审查 | 识别逻辑漏洞、反例、证据不足和章节脱节 | 论文诊断报告 |
 | 学术成果整理 | 统一研究记录与成果输出结构 | Markdown/文档/表格输出方案 |
 
@@ -215,12 +221,14 @@ academic-law-skills-2026-11-20-/
 ├── examples/
 │   ├── ai-search-copyright.md
 │   ├── case-comparison.md
+│   ├── case-coding.md
 │   ├── citation-audit.md
 │   ├── company-law-effective-date.md
 │   ├── literature-review.md
 │   └── verified-case-reading.md
 ├── skills/
 │   ├── case-analysis/SKILL.md
+│   ├── case-coding/SKILL.md
 │   ├── citation-audit/SKILL.md
 │   ├── legal-source-check/SKILL.md
 │   ├── literature-authenticity/SKILL.md
@@ -228,6 +236,7 @@ academic-law-skills-2026-11-20-/
 ├── tests/
 │   ├── README.md
 │   ├── case-analysis.md
+│   ├── case-coding.md
 │   ├── check_codex_discovery.py
 │   ├── check_codex_invocation.py
 │   ├── check_skills.py
@@ -286,6 +295,8 @@ known_limitations: []
 
 法律来源核验用例覆盖原文查证、历史版本、缺失原文和敏感材料处理。文献真实性核验用例覆盖 DOI 冲突、同名版本、勘误及访问受限。批量引注用例覆盖一处脚注包含多项出处、重复引注支持范围不同、名实相符却无法支持正文等情况。案例分析用例覆盖原文与通报、部分改判、法条时点和类案差异。文献综述用例覆盖同一研究的多个版本、摘要缺失指标、不同分母和资料截止日。每次测试记录日期、环境、版本、预期结果和实际结果。[验收及证据走查](./tests/README.md)
 
+案例样本编码的八个用例覆盖检索方案、重复刊载、审级关联、待查值、双人复编和受限材料。[案例样本编码用例](./tests/case-coding.md)
+
 ## 开发路线图
 
 - [x] 创建 GitHub 仓库
@@ -297,6 +308,7 @@ known_limitations: []
 - [x] 加入批量引注核验原型与人工验收用例
 - [x] 加入裁判案例分析原型、类案对读和人工验收用例
 - [x] 加入文献综述原型、证据矩阵和人工验收用例
+- [x] 加入案例样本编码原型、真实公开案例练习和人工验收用例
 - [ ] 补齐其余技能的人工验收用例并加入自动化回归检查 `tests/`
 - [x] 加入法律与学术证据核验工作流及 Obsidian 证据卡
 - [x] 加入可直接阅读和练习的公开案例
@@ -304,7 +316,7 @@ known_limitations: []
 - [ ] 完成各目标平台的安装和兼容性实测
 - [ ] 发布第一个已验证版本及 `CHANGELOG.md`
 
-优先复查五项技能在目标宿主的实际表现，再根据研究任务补充新模块。
+优先复查六项技能在目标宿主的实际表现，再根据研究任务补充新模块。
 
 ## 合规与贡献
 

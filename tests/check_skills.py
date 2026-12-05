@@ -7,6 +7,7 @@ import yaml
 SKILLS = Path(__file__).resolve().parents[1] / "skills"
 REQUIRED_SKILLS = {
     "case-analysis",
+    "case-coding",
     "citation-audit",
     "legal-source-check",
     "literature-authenticity",

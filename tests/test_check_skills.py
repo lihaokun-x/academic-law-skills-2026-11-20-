@@ -36,6 +36,7 @@ class SkillCollectionTest(unittest.TestCase):
     def test_missing_required_skill_fails_validation(self):
         expected_skills = {
             "case-analysis",
+            "case-coding",
             "citation-audit",
             "legal-source-check",
             "literature-authenticity",
