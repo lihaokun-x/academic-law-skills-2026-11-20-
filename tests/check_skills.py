@@ -5,7 +5,12 @@ import yaml
 
 
 SKILLS = Path(__file__).resolve().parents[1] / "skills"
-REQUIRED_SKILLS = {"citation-audit", "legal-source-check", "literature-authenticity"}
+REQUIRED_SKILLS = {
+    "case-analysis",
+    "citation-audit",
+    "legal-source-check",
+    "literature-authenticity",
+}
 NAME_PATTERN = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 

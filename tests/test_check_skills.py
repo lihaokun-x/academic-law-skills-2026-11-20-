@@ -32,23 +32,30 @@ class SkillMetadataTest(unittest.TestCase):
 
 
 class SkillCollectionTest(unittest.TestCase):
-    def test_missing_citation_audit_fails_validation(self):
-        with TemporaryDirectory() as workspace:
-            skills = Path(workspace) / "skills"
-            for name in ("legal-source-check", "literature-authenticity"):
-                file = skills / name / "SKILL.md"
-                file.parent.mkdir(parents=True)
-                file.write_text(
-                    f"---\nname: {name}\ndescription: A concrete task\n---\n\nInstructions.\n",
-                    encoding="utf-8",
+    def test_missing_required_skill_fails_validation(self):
+        expected_skills = {
+            "case-analysis",
+            "citation-audit",
+            "legal-source-check",
+            "literature-authenticity",
+        }
+        for missing in sorted(expected_skills):
+            with self.subTest(missing=missing), TemporaryDirectory() as workspace:
+                skills = Path(workspace) / "skills"
+                for name in expected_skills - {missing}:
+                    file = skills / name / "SKILL.md"
+                    file.parent.mkdir(parents=True)
+                    file.write_text(
+                        f"---\nname: {name}\ndescription: A concrete task\n---\n\nInstructions.\n",
+                        encoding="utf-8",
+                    )
+                output = StringIO()
+                with patch("check_skills.SKILLS", skills), redirect_stdout(output):
+                    self.assertEqual(main(), 1)
+                self.assertEqual(
+                    output.getvalue(),
+                    f"skills/{missing}/SKILL.md: required file missing\n",
                 )
-            output = StringIO()
-            with patch("check_skills.SKILLS", skills), redirect_stdout(output):
-                self.assertEqual(main(), 1)
-            self.assertEqual(
-                output.getvalue(),
-                "skills/citation-audit/SKILL.md: required file missing\n",
-            )
 
 
 if __name__ == "__main__":
