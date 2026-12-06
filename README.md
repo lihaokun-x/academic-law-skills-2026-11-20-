@@ -18,6 +18,8 @@
 
 **给一批公开案例编码。** 找出重复刊载的张某案，分别计算网页、案例条目和去重后的案件数，再核对每宗案件的惩罚性赔偿请求。[案例样本编码练习](./examples/case-coding.md)
 
+**检查待查记录会怎样改变结论。** 用一条身份未明的候选记录，复算补上原案结果、新增一案和排除材料三种情景。[案例比例的敏感性练习](./examples/case-coding-sensitivity.md)
+
 - 手头有一条规范或引注时，核对原文、法域和适用时点。[法律来源核验](./skills/legal-source-check/SKILL.md)
 - 手头有一篇论文或 DOI 时，核对书目、版本和引文位置。[文献真实性核验](./skills/literature-authenticity/SKILL.md)
 - 手头有文章草稿或脚注清单时，逐处判断引注所指材料和论断能获得的支持。[批量引注核验](./skills/citation-audit/SKILL.md)
@@ -222,6 +224,7 @@ academic-law-skills-2026-11-20-/
 │   ├── ai-search-copyright.md
 │   ├── case-comparison.md
 │   ├── case-coding.md
+│   ├── case-coding-sensitivity.md
 │   ├── citation-audit.md
 │   ├── company-law-effective-date.md
 │   ├── literature-review.md
