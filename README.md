@@ -292,7 +292,8 @@ known_limitations: []
 | GitHub Markdown | 可直接阅读案例练习、参考答案和证据卡 |
 | 通用 AI 聊天助手 | 可手动复制研究提示词或技能正文，输出须自行验证 |
 | Obsidian | 已在 Linux 桌面版 `1.15.1` 的本地 Vault 副本中打开证据卡，核对中文正文及 YAML 属性 |
-| Codex CLI | GitHub Actions 用 `0.174.0` 检查技能发现和显式选择后的请求正文。独立会话的行为抽测随验收记录更新。[验收步骤及记录](./tests/README.md) |
+| Codex CLI | GitHub Actions 用 `0.174.0` 检查技能发现和显式选择后的请求正文。[验收步骤及记录](./tests/README.md) |
+| 独立 Codex 会话 | 已用六项技能正文试做 49 个编号场景。可查逐题观察、发现的问题与复测结果。[行为验收记录](./tests/behavior-review.md) |
 | Claude / Claude Code | 尚未完成实际 Skill 加载测试 |
 | 其他 Agent 和 IDE | 未测试 |
 
